@@ -96,7 +96,7 @@ The free version has the gutter, the four modes, the commands and the settings t
 
 Pro adds counting of folded lines, the per-note property, the current row highlight, the motion hint and a color for each mode. To get it:
 
-1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=visual-line-numbers) with $5 a month, or $15 once.
+1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=visual-line-numbers) with $5 a month, or $15 once.
 2. Open the settings of Visual Line Numbers and select "Sign in with GitHub".
 3. Paste the code at github.com/login/device and approve.
 
@@ -140,7 +140,7 @@ The core features are free. Pro features need a GitHub Sponsors sponsorship of t
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
-GitHub handles the payment. Sponsor at https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=visual-line-numbers. You need no account for the free features. Pro needs the GitHub account that sponsors.
+GitHub handles the payment. Sponsor at https://notemods.com/pro/go?p=visual-line-numbers&s=readme. You need no account for the free features. Pro needs the GitHub account that sponsors.
 
 Until you select "Sign in with GitHub" in the settings, Visual Line Numbers makes no network requests. Sign in uses the GitHub device flow. Visual Line Numbers sends its public client ID and the scope `read:user` to `https://github.com/login/device/code` and shows you a code. While you enter the code at https://github.com/login/device, it asks `https://github.com/login/oauth/access_token` every few seconds to check the sign-in status. The scope permits profile reads only. GitHub needs this access to show the sponsorship tier. It grants no repository scope and no write access.
 

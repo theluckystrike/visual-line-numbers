@@ -1,5 +1,5 @@
 import { PluginSettingTab, Setting, type SettingDefinitionItem } from 'obsidian';
-import { sponsorsSettingItems, redrawKeepFocus } from './license/github-obsidian';
+import { sponsorsSettingItems, redrawKeepFocus, proNoticeKind, renderProValueCard } from './license/github-obsidian';
 import { MODES, type NumberMode } from './numbering';
 import { PRO_UI, isPro, proNotice } from './pro';
 import type VisualLineNumbersPlugin from './main';
@@ -118,6 +118,7 @@ export class VisualLineNumbersSettingTab extends PluginSettingTab {
 
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		return [
+			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'visual-line-numbers', surface: 'settings', detail: PRO_UI.proSummary }); } },
 			...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),
 			{
 				name: 'Show the gutter',
