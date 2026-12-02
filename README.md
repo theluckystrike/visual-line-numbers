@@ -124,15 +124,16 @@ Turn off a Pro setting and the plugin goes back to the free behavior at once. Th
 
 When the editor draws a line, the plugin asks the editor where each display row of the line ends, with the public CodeMirror function `EditorView.moveToLineBoundary`. It does this only for the lines that the editor draws: the lines on screen and a margin around them. It measures again when the note, the scroll position or the window width changes. The plugin changes no Obsidian code and no internal object.
 
-### Are the numbers exact?
+## NoteMods Pro
 
-On screen, yes: the counts come from the rows that the editor draws. The cursor can be off screen. The editor then has only estimated heights for lines that it has not drawn, so the relative numbers on screen are close but not exact until the cursor line is on screen again. Absolute mode and the cursor line number in hybrid mode are exact, because they come from the document.
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
 
-A very long line is an exception. The plugin measures up to 400 display rows of one line, and the editor can skip parts of a line with more than 20,000 characters. In these cases, the numbers on that line and the distances past it can be wrong. A table or a callout that Live Preview draws as one block gets no number and counts as one row.
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
 
-### Does it change my notes or sync data?
-
-No. The settings are in `data.json` in the plugin folder.
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
