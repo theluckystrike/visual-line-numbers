@@ -63,21 +63,25 @@ export function totalWeight(units: readonly Unit[], countFolded: boolean): numbe
 
 /** The text of one row for a signed distance from the cursor row. */
 export function rowText(opts: LabelOptions, unit: Unit, rowInUnit: number, distance: number): string {
-	if (opts.mode === 'absolute') return rowInUnit === 0 ? String(unit.line) : '';
-	if (opts.mode === 'dual') return `${rowInUnit === 0 ? unit.line : ''} | ${Math.abs(distance)}`;
-	if (opts.mode === 'hybrid' && distance === 0) return String(opts.cursorLine);
-	return String(Math.abs(distance));
+	const safeDistance = Number.isFinite(distance) ? Math.trunc(distance) : 0;
+	const safeLine = atLeast(unit.line, 1);
+	const safeCursorLine = atLeast(opts.cursorLine, 1);
+	if (opts.mode === 'absolute') return rowInUnit === 0 ? String(safeLine) : '';
+	if (opts.mode === 'dual') return `${rowInUnit === 0 ? safeLine : ''} | ${Math.abs(safeDistance)}`;
+	if (opts.mode === 'hybrid' && safeDistance === 0) return String(safeCursorLine);
+	return String(Math.abs(safeDistance));
 }
 
 /** Labels for every row of every unit. One array of RowLabel for each unit, in the order of the units. */
 export function labelUnits(units: readonly Unit[], opts: LabelOptions): RowLabel[][] {
 	const starts = unitStarts(units, opts.countFolded);
+	const cursorRow = Number.isFinite(opts.cursorRow) ? Math.trunc(opts.cursorRow) : 0;
 	const out: RowLabel[][] = [];
 	for (let i = 0; i < units.length; i++) {
 		const u = units[i]!;
 		const rows: RowLabel[] = [];
 		for (let j = 0; j < atLeast(u.rows, 1); j++) {
-			const distance = starts[i]! + j - opts.cursorRow;
+			const distance = starts[i]! + j - cursorRow;
 			rows.push({ text: rowText(opts, u, j, distance), distance });
 		}
 		out.push(rows);
@@ -92,9 +96,12 @@ export function labelUnits(units: readonly Unit[], opts: LabelOptions): RowLabel
  * The loop stops after MAX_ROWS rows or when the end does not move forward.
  */
 export function rowStarts(lineStart: number, lineEnd: number, nextRowEnd: (pos: number) => number, max: number = MAX_ROWS): number[] {
-	const starts = [lineStart];
-	let pos = lineStart;
-	while (starts.length < max) {
+	const start = Number.isFinite(lineStart) ? lineStart : 0;
+	const starts = [start];
+	if (!Number.isFinite(lineEnd) || lineEnd <= start) return starts;
+	const limit = atLeast(max, 1);
+	let pos = start;
+	while (starts.length < limit) {
 		const end = nextRowEnd(pos);
 		if (!(end > pos) || end >= lineEnd) break;
 		starts.push(end);
@@ -144,5 +151,5 @@ export function parseNoteFlag(value: unknown): boolean | null {
 
 /** Width in digits for the gutter, so it does not change width while you scroll. */
 export function gutterDigits(docLines: number): number {
-	return Math.max(3, String(Math.max(1, Math.floor(docLines))).length);
+	return Math.max(3, String(atLeast(docLines, 1)).length);
 }

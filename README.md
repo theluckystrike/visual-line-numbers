@@ -6,7 +6,7 @@ In relative, hybrid and dual mode, Visual Line Numbers puts a number on each dis
 
 ## Quick start
 
-Paste this into a note:
+Paste this into a note.
 
 ```text
 This is one long paragraph. The editor wraps it onto more than one row when the pane is narrow. Each row of it gets its own number in the gutter.
@@ -82,11 +82,11 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from the la
 
 Enable the plugin and open a note in Live Preview or Source mode. The gutter shows next to the text.
 
-The plugin adds these commands to the command palette:
+The plugin adds these commands to the command palette.
 
-- Toggle the number gutter: turns the gutter on or off.
-- Cycle number mode: goes from absolute to relative to hybrid to dual and back.
-- Use absolute numbers, Use relative numbers, Use hybrid numbers, Use dual numbers: set one mode.
+- Toggle the number gutter turns the gutter on or off.
+- Cycle number mode goes from absolute to relative to hybrid to dual and back.
+- Use absolute numbers, Use relative numbers, Use hybrid numbers, and Use dual numbers set one mode directly.
 
 Turn on Vim key bindings in "Settings → Editor". With Vimrc Support, add `nmap j gj` and `nmap k gk` to your vimrc file. Then 5j moves five display rows to the row that shows the distance 5.
 
@@ -94,9 +94,9 @@ Turn on Vim key bindings in "Settings → Editor". With Vimrc Support, add `nmap
 
 The free version has the gutter, the four modes, the commands and the settings tab.
 
-Pro adds counting of folded lines, the per-note property, the current row highlight, the motion hint and a color for each mode. To get it:
+Pro adds counting of folded lines, the per-note property, the current row highlight, the motion hint and a color for each mode. Follow these steps to activate Pro.
 
-1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=visual-line-numbers) with $9 a month, or $29 once.
+1. Sponsor theluckystrike on GitHub Sponsors for [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=visual-line-numbers) or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=visual-line-numbers).
 2. Open the settings of Visual Line Numbers and select "Sign in with GitHub".
 3. Paste the code at github.com/login/device and approve.
 
@@ -126,14 +126,15 @@ When the editor draws a line, the plugin asks the editor where each display row 
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the $15 founding tier is closed. The current lifetime price is $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565), before the next tier moves to $49 and then $79.
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. The current lifetime price is [$29 once on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) before the next tier moves to $49 and then $79, or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring).
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once (next tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 once or $9 a month (next lifetime tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
 
-Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+Browse the free [NoteMods tools](https://notemods.com/tools/), explore the [NoteMods starter vault](https://notemods.com/starter-vault/), or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+
 ## Payment, account and network
 
 The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.

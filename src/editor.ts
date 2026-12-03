@@ -50,7 +50,7 @@ class RowsMarker extends GutterMarker {
 		for (const r of this.rows) {
 			const row = box.createDiv({ cls: r.cls });
 			if (r.cls.split(' ').includes('vln-dual')) {
-				const [absolute, relative] = r.text.split(' | ');
+				const [absolute = '', relative = ''] = r.text.split(' | ');
 				row.createSpan({ cls: 'vln-dual-absolute', text: absolute });
 				row.createSpan({ cls: 'vln-dual-separator', text: ' | ' });
 				row.createSpan({ cls: 'vln-dual-relative', text: relative });
@@ -110,7 +110,13 @@ export function sameMeasure(a: Map<number, Measured>, b: Measured[]): boolean {
 const live = new Set<GutterState>();
 
 export function refreshAll(): void {
-	for (const g of live) g.view.dispatch({ effects: refreshEffect.of(null) });
+	for (const g of [...live]) {
+		try {
+			g.view.dispatch({ effects: refreshEffect.of(null) });
+		} catch {
+			live.delete(g);
+		}
+	}
 }
 
 class GutterState {
@@ -135,6 +141,9 @@ class GutterState {
 
 	destroy(): void {
 		live.delete(this);
+		this.measured.clear();
+		this.memo.clear();
+		this.seen = null;
 	}
 
 	private schedule(): void {
@@ -142,7 +151,7 @@ class GutterState {
 			key: this,
 			read: (v) => measureViewport(v),
 			write: (m, v) => {
-				if (sameMeasure(this.measured, m)) return;
+				if (!live.has(this) || sameMeasure(this.measured, m)) return;
 				this.measured = new Map(m.map((x) => [x.from, x]));
 				this.version++;
 				// A dispatch is not allowed inside the measure phase, so ask for the redraw right after it.

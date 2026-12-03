@@ -28,8 +28,10 @@ export default class VisualLineNumbersPlugin extends Plugin {
 	/** The array that Obsidian reads. Changing it and calling workspace.updateOptions applies the change. */
 	private readonly extensions: Extension[] = [];
 	private installed = false;
+	private unloaded = false;
 
 	async onload(): Promise<void> {
+		this.unloaded = false;
 		// First: "What's new" reads its state before the settings load (packages/hello). It does not wait.
 		setupHello(this, WHATS_NEW);
 		await this.loadSettings();
@@ -44,7 +46,9 @@ export default class VisualLineNumbersPlugin extends Plugin {
 		this.addSettingTab(this.settingTab);
 		this.registerEditorExtension(this.extensions);
 		this.registerEvent(this.app.metadataCache.on('changed', () => refreshAll()));
-		this.registerEvent(this.app.workspace.on('window-open', (win) => this.applyColors([win.doc])));
+		this.registerEvent(this.app.workspace.on('window-open', (win) => {
+			if (!this.unloaded && win?.doc) this.applyColors([win.doc]);
+		}));
 		this.addCommand({ id: 'toggle', name: 'Toggle the number gutter', callback: () => void this.update({ enabled: !this.settings.enabled }) });
 		this.addCommand({ id: 'cycle-mode', name: 'Cycle number mode', callback: () => void this.update({ mode: this.nextMode() }) });
 		for (const mode of MODES) {
@@ -52,13 +56,18 @@ export default class VisualLineNumbersPlugin extends Plugin {
 		}
 		this.applySettings();
 		this.app.workspace.onLayoutReady(() => {
+			if (this.unloaded) return;
 			void pro.refresh();
 			this.registerInterval(window.setInterval(() => void pro.refresh(), PRO_TICK_MS));
 		});
 	}
 
 	onunload(): void {
+		this.unloaded = true;
 		resetPro();
+		this.pro = null;
+		this.settingTab = null;
+		this.installed = false;
 		this.extensions.length = 0;
 		this.clearColors();
 	}
@@ -75,6 +84,7 @@ export default class VisualLineNumbersPlugin extends Plugin {
 
 	/** Puts the settings into effect: installs or removes the gutter, sets the colors, redraws. */
 	applySettings(): void {
+		if (this.unloaded) return;
 		const want = this.settings.enabled;
 		if (want !== this.installed) {
 			this.extensions.length = 0;
@@ -103,9 +113,12 @@ export default class VisualLineNumbersPlugin extends Plugin {
 
 	/** The main window and each pop-out window. A CSS variable on the body of one window does not reach another window. */
 	private documents(): Set<Document> {
-		const docs = new Set<Document>([this.app.workspace.containerEl.doc]);
-		this.app.workspace.iterateAllLeaves((leaf) => {
-			docs.add(leaf.view.containerEl.doc);
+		const docs = new Set<Document>();
+		const rootDoc = this.app.workspace?.containerEl?.doc;
+		if (rootDoc) docs.add(rootDoc);
+		this.app.workspace?.iterateAllLeaves?.((leaf) => {
+			const leafDoc = leaf?.view?.containerEl?.doc;
+			if (leafDoc) docs.add(leafDoc);
 		});
 		return docs;
 	}
@@ -113,6 +126,7 @@ export default class VisualLineNumbersPlugin extends Plugin {
 	/** Pro colors are CSS variables on the body of each window. Without Pro, or with no color chosen, the theme color shows. */
 	private applyColors(docs: Iterable<Document> = this.documents()): void {
 		for (const doc of docs) {
+			if (!doc?.body) continue;
 			for (const [key, name] of COLOR_VARS) {
 				const value = this.settings[key];
 				if (isPro() && typeof value === 'string' && value !== '') doc.body.style.setProperty(name, value);
@@ -123,6 +137,7 @@ export default class VisualLineNumbersPlugin extends Plugin {
 
 	private clearColors(): void {
 		for (const doc of this.documents()) {
+			if (!doc?.body) continue;
 			for (const [, name] of COLOR_VARS) doc.body.style.removeProperty(name);
 		}
 	}

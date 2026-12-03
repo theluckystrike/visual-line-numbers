@@ -34,7 +34,9 @@ describe('settings', () => {
 
 	it('repairs bad saved settings', () => {
 		expect(normalizeSettings(null)).toEqual(DEFAULT_SETTINGS);
-		expect(normalizeSettings({ mode: 'sideways' as never, enabled: 'yes' as never, colorRelative: 'blue', colorAbsolute: '#ABCDEF' })).toEqual({ ...DEFAULT_SETTINGS, colorAbsolute: '#abcdef' });
+		expect(normalizeSettings('corrupted' as never)).toEqual(DEFAULT_SETTINGS);
+		expect(normalizeSettings([] as never)).toEqual(DEFAULT_SETTINGS);
+		expect(normalizeSettings({ mode: 'sideways' as never, enabled: 'yes' as never, colorRelative: 'blue', colorAbsolute: ' #ABCDEF ' })).toEqual({ ...DEFAULT_SETTINGS, colorAbsolute: '#abcdef' });
 		expect(normalizeSettings({ mode: 'hybrid', countFolded: true }).mode).toBe('hybrid');
 	});
 
@@ -84,6 +86,11 @@ describe('pro colors', () => {
 		plugin.onunload();
 		expect(document.body.style.getPropertyValue('--vln-color-relative')).toBe('');
 		expect(popout.body.style.getPropertyValue('--vln-color-relative')).toBe('');
+		expect(plugin.pro).toBeNull();
+		// Post-unload applySettings and window-open should be safe no-ops.
+		plugin.applySettings();
+		app.workspace.trigger('window-open', { doc: opened }, opened.defaultView);
+		expect(document.body.style.getPropertyValue('--vln-color-relative')).toBe('');
 	});
 });
 

@@ -34,6 +34,20 @@ describe('rowStarts', () => {
 	it('stops at the row limit', () => {
 		expect(rowStarts(0, 1_000_000, (p) => p + 1, 50)).toHaveLength(50);
 	});
+	it('handles empty, reversed, or non-finite ranges and invalid limits safely', () => {
+		let calls = 0;
+		const spy = (p: number) => {
+			calls++;
+			return p + 10;
+		};
+		expect(rowStarts(10, 10, spy)).toEqual([10]);
+		expect(rowStarts(20, 10, spy)).toEqual([20]);
+		expect(rowStarts(Number.NaN, 100, spy)).toEqual([0, 10, 20, 30, 40, 50, 60, 70, 80, 90]);
+		expect(rowStarts(10, Number.NaN, spy)).toEqual([10]);
+		expect(rowStarts(0, 100, spy, 0)).toEqual([0]);
+		expect(rowStarts(0, 100, spy, Number.NaN)).toEqual([0]);
+		expect(calls).toBe(10);
+	});
 });
 
 describe('rowIndexAt', () => {
@@ -129,5 +143,20 @@ describe('helpers', () => {
 		expect(gutterDigits(999)).toBe(3);
 		expect(gutterDigits(12345)).toBe(5);
 		expect(gutterDigits(0)).toBe(3);
+		expect(gutterDigits(Number.NaN)).toBe(3);
+		expect(gutterDigits(Number.POSITIVE_INFINITY)).toBe(3);
+		expect(gutterDigits(-50)).toBe(3);
+	});
+	it('guards labelUnits against non-finite cursorRow, cursorLine, and unit line', () => {
+		const out = labelUnits(
+			[{ line: Number.NaN, rows: 2, hidden: 0 }],
+			{ mode: 'hybrid', countFolded: false, cursorRow: Number.NaN, cursorLine: Number.POSITIVE_INFINITY },
+		);
+		expect(out).toEqual([
+			[
+				{ text: '1', distance: 0 },
+				{ text: '1', distance: 1 },
+			],
+		]);
 	});
 });

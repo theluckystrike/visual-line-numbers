@@ -42,12 +42,14 @@ function bool(v: unknown, fallback: boolean): boolean {
 }
 
 function color(v: unknown): string {
-	return typeof v === 'string' && HEX.test(v) ? v.toLowerCase() : '';
+	if (typeof v !== 'string') return '';
+	const trimmed = v.trim();
+	return HEX.test(trimmed) ? trimmed.toLowerCase() : '';
 }
 
 /** Fills gaps and drops bad values from saved data, so old or hand-edited data.json never breaks the plugin. */
 export function normalizeSettings(saved: Partial<VisualLineNumbersSettings> | null | undefined): VisualLineNumbersSettings {
-	const s = saved ?? {};
+	const s = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
 	return {
 		enabled: bool(s.enabled, DEFAULT_SETTINGS.enabled),
 		mode: MODES.includes(s.mode as NumberMode) ? (s.mode as NumberMode) : DEFAULT_SETTINGS.mode,
