@@ -17,7 +17,7 @@ export const SPONSORS: SponsorsConfig = {
 
 export const PRO_UI = {
 	proSummary: 'Pro adds fold-aware counting, a per-note on and off property, a current row highlight, a motion hint on hover and a color for each mode.',
-	priceText: 'Sponsor $5 a month, or $15 once. When you have paid $15 in total, Pro stays on.',
+	priceText: 'Sponsor $29 once or $9 a month. When you have paid $29 in total, Pro stays on.',
 };
 
 type Listener = () => void;
