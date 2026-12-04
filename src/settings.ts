@@ -120,7 +120,23 @@ export class VisualLineNumbersSettingTab extends PluginSettingTab {
 
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		return [
-			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'visual-line-numbers', surface: 'settings', detail: PRO_UI.proSummary }); } },
+			{
+				name: 'Pro catalog value',
+				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
+				render: (setting: Setting) => {
+					setting.settingEl.empty();
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'visual-line-numbers',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Count hidden folded lines accurately and toggle the gutter per note',
+							'Highlight the current cursor row and preview Vim motions on hover',
+							'Customize gutter number colors for absolute, relative, and hybrid modes',
+						],
+					});
+				},
+			},
 			...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),
 			{
 				name: 'Show the gutter',
