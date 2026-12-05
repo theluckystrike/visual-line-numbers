@@ -134,18 +134,20 @@ export function offscreenCursorRow(heightGap: number, rowHeight: number): number
 
 /** Text for the hover hint of a row: the Vim display row motion that reaches it. Empty on the cursor row. */
 export function motionHint(distance: number): string {
-	if (distance === 0 || !Number.isFinite(distance)) return '';
-	return `${Math.abs(distance)}${distance > 0 ? 'gj' : 'gk'}`;
+	if (!Number.isFinite(distance)) return '';
+	const d = Math.trunc(distance);
+	if (d === 0) return '';
+	return `${Math.abs(d)}${d > 0 ? 'gj' : 'gk'}`;
 }
 
-/** Reads the per-note property. false, "false", "off", "no", "hide" and 0 turn the gutter off. Anything else gives null (use the global setting). */
+/** Reads the per-note property. false, "false", "off", "no", "hide", "0" and 0 turn the gutter off. Anything else gives null (use the global setting). */
 export function parseNoteFlag(value: unknown): boolean | null {
 	if (value === true || value === 1) return true;
 	if (value === false || value === 0) return false;
 	if (typeof value !== 'string') return null;
 	const v = value.trim().toLowerCase();
-	if (['true', 'on', 'yes', 'show'].includes(v)) return true;
-	if (['false', 'off', 'no', 'hide'].includes(v)) return false;
+	if (['true', 'on', 'yes', 'show', '1'].includes(v)) return true;
+	if (['false', 'off', 'no', 'hide', '0'].includes(v)) return false;
 	return null;
 }
 

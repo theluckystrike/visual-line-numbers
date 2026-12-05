@@ -1,9 +1,9 @@
 {
 	"id": "visual-line-numbers",
 	"name": "Visual Line Numbers",
-	"version": "1.2.11",
+	"version": "1.2.12",
 	"changes": [
-		"The Pro notice of Visual Line Numbers now says that one payment turns on Pro in every NoteMods plugin."
+		"Marked gutter rows aria-hidden for cleaner screen-reader navigation, fixed a row-count memo key collision, and accepted quoted 0 and 1 values in the per-note property."
 	],
 	"tip": "In Vim mode, type 5gj to go to the row that shows 5. With Vimrc Support, nmap j gj makes 5j do the same.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Visual Line Numbers is one of over 100 small plugins that I make. Thank you for keeping it in your editor.",

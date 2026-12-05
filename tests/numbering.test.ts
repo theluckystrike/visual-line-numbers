@@ -132,10 +132,13 @@ describe('helpers', () => {
 		expect(motionHint(5)).toBe('5gj');
 		expect(motionHint(-3)).toBe('3gk');
 		expect(motionHint(0)).toBe('');
+		expect(motionHint(0.4)).toBe('');
+		expect(motionHint(-2.9)).toBe('2gk');
+		expect(motionHint(Number.NaN)).toBe('');
 	});
 	it('reads the note property', () => {
-		for (const v of [false, 0, 'false', ' Off ', 'NO', 'hide']) expect(parseNoteFlag(v)).toBe(false);
-		for (const v of [true, 1, 'true', 'on', 'yes', 'show']) expect(parseNoteFlag(v)).toBe(true);
+		for (const v of [false, 0, '0', 'false', ' Off ', 'NO', 'hide']) expect(parseNoteFlag(v)).toBe(false);
+		for (const v of [true, 1, '1', 'true', 'on', 'yes', 'show']) expect(parseNoteFlag(v)).toBe(true);
 		for (const v of [undefined, null, '', 'maybe', 7, [], {}]) expect(parseNoteFlag(v)).toBeNull();
 	});
 	it('sizes the gutter from the line count', () => {

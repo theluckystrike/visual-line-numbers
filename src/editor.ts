@@ -46,7 +46,7 @@ class RowsMarker extends GutterMarker {
 	}
 
 	toDOM(): HTMLElement {
-		const box = createDiv({ cls: 'vln-rows' });
+		const box = createDiv({ cls: 'vln-rows', attr: { 'aria-hidden': 'true' } });
 		for (const r of this.rows) {
 			const row = box.createDiv({ cls: r.cls });
 			if (r.cls.split(' ').includes('vln-dual')) {
@@ -193,7 +193,7 @@ class GutterState {
 		const head = state.selection.main.head;
 		const { units, blocks, rows } = unitsOf(this.view, this.measured);
 		const off = this.noteOff();
-		const key = `${this.version}|${off}|${s.mode}|${s.countFolded}|${s.highlightCurrent}|${s.motionHint}|${head}|${state.selection.main.assoc}|${state.doc.length}|${blocks.map((b) => b.from + ':' + b.to).join(',')}|${units.map((u) => u.rows).join('')}`;
+		const key = `${this.version}|${off}|${s.mode}|${s.countFolded}|${s.highlightCurrent}|${s.motionHint}|${head}|${state.selection.main.assoc}|${state.doc.length}|${blocks.map((b) => b.from + ':' + b.to).join(',')}|${units.map((u) => u.rows).join(',')}`;
 		if (key === this.memoKey) return;
 		this.memoKey = key;
 		this.memo = new Map();
