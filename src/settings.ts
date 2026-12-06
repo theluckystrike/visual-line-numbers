@@ -1,4 +1,4 @@
-import { PluginSettingTab, Setting, type SettingDefinitionItem } from 'obsidian';
+import { Notice, PluginSettingTab, Setting, type SettingDefinitionItem } from 'obsidian';
 import { sponsorsSettingItems, redrawKeepFocus, proNoticeKind, renderProValueCard } from './license/github-obsidian';
 import { MODES, type NumberMode } from './numbering';
 import { PRO_UI, isPro, proNotice } from './pro';
@@ -191,16 +191,24 @@ export class VisualLineNumbersSettingTab extends PluginSettingTab {
 						name: 'Reset colors',
 						desc: 'Use the theme color again for all three modes.',
 						render: (setting: Setting) => {
-							setting.addButton((b) =>
-								b.setButtonText('Reset').onClick(async () => {
+							setting.addButton((b) => {
+								b.setButtonText('Reset');
+								b.buttonEl.setAttr('aria-label', 'Reset gutter number colors to theme defaults');
+								b.onClick(async () => {
+									const hasCustom = Boolean(this.plugin.settings.colorAbsolute || this.plugin.settings.colorRelative || this.plugin.settings.colorHybrid);
+									if (!hasCustom) {
+										new Notice('Gutter number colors are already using theme defaults.');
+										return;
+									}
 									this.plugin.settings.colorAbsolute = '';
 									this.plugin.settings.colorRelative = '';
 									this.plugin.settings.colorHybrid = '';
 									await this.plugin.saveSettings();
 									this.plugin.applySettings();
 									this.update();
-								}),
-							);
+									new Notice('Gutter number colors reset to theme defaults.');
+								});
+							});
 						},
 					},
 				],

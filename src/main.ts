@@ -1,4 +1,4 @@
-import { Plugin, TFile } from 'obsidian';
+import { Notice, Plugin, TFile } from 'obsidian';
 import type { Extension } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 import type { SponsorsManager } from './license/index';
@@ -49,10 +49,28 @@ export default class VisualLineNumbersPlugin extends Plugin {
 		this.registerEvent(this.app.workspace.on('window-open', (win) => {
 			if (!this.unloaded && win?.doc) this.applyColors([win.doc]);
 		}));
-		this.addCommand({ id: 'toggle', name: 'Toggle the number gutter', callback: () => void this.update({ enabled: !this.settings.enabled }) });
-		this.addCommand({ id: 'cycle-mode', name: 'Cycle number mode', callback: () => void this.update({ mode: this.nextMode() }) });
+		this.addCommand({
+			id: 'toggle',
+			name: 'Toggle the number gutter',
+			callback: () => {
+				const enabled = !this.settings.enabled;
+				void this.update({ enabled }, enabled ? `Visual line numbers on (${this.settings.mode} mode).` : 'Visual line numbers off.');
+			},
+		});
+		this.addCommand({
+			id: 'cycle-mode',
+			name: 'Cycle number mode',
+			callback: () => {
+				const mode = this.nextMode();
+				void this.update({ mode }, `Visual line numbers set to ${mode} mode.`);
+			},
+		});
 		for (const mode of MODES) {
-			this.addCommand({ id: `mode-${mode}`, name: `Use ${mode} numbers`, callback: () => void this.update({ mode, enabled: true }) });
+			this.addCommand({
+				id: `mode-${mode}`,
+				name: `Use ${mode} numbers`,
+				callback: () => void this.update({ mode, enabled: true }, `Visual line numbers set to ${mode} mode.`),
+			});
 		}
 		this.applySettings();
 		this.app.workspace.onLayoutReady(() => {
@@ -76,10 +94,11 @@ export default class VisualLineNumbersPlugin extends Plugin {
 		return MODES[(MODES.indexOf(this.settings.mode) + 1) % MODES.length]!;
 	}
 
-	private async update(change: Partial<VisualLineNumbersSettings>): Promise<void> {
+	private async update(change: Partial<VisualLineNumbersSettings>, announcement?: string): Promise<void> {
 		this.settings = normalizeSettings({ ...this.settings, ...change });
 		await this.saveSettings();
 		this.applySettings();
+		if (announcement && !this.unloaded) new Notice(announcement);
 	}
 
 	/** Puts the settings into effect: installs or removes the gutter, sets the colors, redraws. */

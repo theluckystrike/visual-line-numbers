@@ -156,7 +156,12 @@ class GutterState {
 				this.version++;
 				// A dispatch is not allowed inside the measure phase, so ask for the redraw right after it.
 				queueMicrotask(() => {
-					if (live.has(this)) v.dispatch({ effects: refreshEffect.of(null) });
+					if (!live.has(this)) return;
+					try {
+						v.dispatch({ effects: refreshEffect.of(null) });
+					} catch {
+						live.delete(this);
+					}
 				});
 			},
 		});

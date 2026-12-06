@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Setting } from 'obsidian';
 import { App, Notice } from 'obsidian-test-mocks/obsidian';
 import VisualLineNumbersPlugin from '../src/main';
 import { SPONSORS, bindPro, isPro, onProChange, resetPro } from '../src/pro';
@@ -198,5 +199,63 @@ describe('pro options for a free user', () => {
 		expect(written).toEqual([['countFolded', true], ['colorHybrid', '#aabbcc']]);
 		expect(texts).toEqual([]);
 		expect(update).not.toHaveBeenCalled();
+	});
+});
+
+describe('command announcements and color reset accessibility', () => {
+	it('announces toggle, cycle-mode, and direct mode commands via Notice', async () => {
+		const app = App.createConfigured__();
+		const plugin = new VisualLineNumbersPlugin(app as never, manifest as never);
+		const commands = new Map<string, () => void>();
+		vi.spyOn(plugin, 'addCommand').mockImplementation((cmd: { id: string; callback?: () => void }) => {
+			if (cmd.callback) commands.set(cmd.id, cmd.callback);
+			return cmd as never;
+		});
+		const texts: string[] = [];
+		vi.spyOn(Notice.prototype, 'constructor__').mockImplementation((message: unknown) => { texts.push(String(message)); });
+		await plugin.onload();
+
+		commands.get('toggle')?.();
+		await vi.waitFor(() => expect(texts).toContain('Visual line numbers off.'));
+		expect(plugin.settings.enabled).toBe(false);
+
+		commands.get('toggle')?.();
+		await vi.waitFor(() => expect(texts).toContain('Visual line numbers on (relative mode).'));
+		expect(plugin.settings.enabled).toBe(true);
+
+		commands.get('cycle-mode')?.();
+		await vi.waitFor(() => expect(texts).toContain('Visual line numbers set to hybrid mode.'));
+		expect(plugin.settings.mode).toBe('hybrid');
+
+		commands.get('mode-dual')?.();
+		await vi.waitFor(() => expect(texts).toContain('Visual line numbers set to dual mode.'));
+		expect(plugin.settings.mode).toBe('dual');
+
+		plugin.onunload();
+	});
+
+	it('labels the Reset colors button for screen readers and announces reset state', async () => {
+		const app = App.createConfigured__();
+		const plugin = new VisualLineNumbersPlugin(app as never, manifest as never);
+		const tab = new VisualLineNumbersSettingTab(app as never, plugin);
+		const texts: string[] = [];
+		vi.spyOn(Notice.prototype, 'constructor__').mockImplementation((message: unknown) => { texts.push(String(message)); });
+		const group = tab.getSettingDefinitions().find((item) => 'heading' in item && item.heading === 'Pro options') as {
+			items: { name?: string; render?: (setting: Setting) => void }[];
+		};
+		const resetRow = group.items.find((item) => item.name === 'Reset colors');
+		expect(resetRow?.render).toBeDefined();
+		const setting = new Setting(document.createElement('div'));
+		resetRow!.render!(setting);
+		const button = setting.controlEl.querySelector('button');
+		expect(button?.getAttribute('aria-label')).toBe('Reset gutter number colors to theme defaults');
+
+		button?.click();
+		await vi.waitFor(() => expect(texts).toContain('Gutter number colors are already using theme defaults.'));
+
+		plugin.settings.colorRelative = '#112233';
+		button?.click();
+		await vi.waitFor(() => expect(texts).toContain('Gutter number colors reset to theme defaults.'));
+		expect(plugin.settings.colorRelative).toBe('');
 	});
 });
