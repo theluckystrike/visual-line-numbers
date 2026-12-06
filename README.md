@@ -96,7 +96,7 @@ The free version has the gutter, the four modes, the commands and the settings t
 
 Pro adds counting of folded lines, the per-note property, the current row highlight, the motion hint and a color for each mode. Follow these steps to activate Pro.
 
-1. Sponsor theluckystrike on GitHub Sponsors for [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=visual-line-numbers) or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=visual-line-numbers).
+1. Pick your plan on GitHub Sponsors with either [$29 once for lifetime Pro](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time) or [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring). A single $29 payment unlocks lifetime Pro with no recurring charge, while $9/mo gives full Pro access month to month and can be cancelled anytime.
 2. Open the settings of Visual Line Numbers and select "Sign in with GitHub".
 3. Paste the code at github.com/login/device and approve.
 
@@ -126,12 +126,13 @@ When the editor draws a line, the plugin asks the editor where each display row 
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. The current lifetime price is [$29 once on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) before the next tier moves to $49 and then $79, or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring).
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. You can choose [$29 once for lifetime access](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time) (before the next tier moves to $49 and then $79) or [$9/mo monthly with cancel anytime](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring) on GitHub Sponsors.
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once or $9 a month (next lifetime tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro lifetime | $29 once (next tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin forever |
+| NoteMods Pro monthly | $9/mo (cancel anytime) | All Pro features in this plugin and every NoteMods plugin while active |
 
 Browse the free [NoteMods tools](https://notemods.com/tools/), explore the [NoteMods starter vault](https://notemods.com/starter-vault/), or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
@@ -182,6 +183,7 @@ Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Ch
 | Activation method | None needed | Instant GitHub sign-in with no license keys |
 | Obsidian Starter Vaults | [35 free Starter Vaults](https://notemods.com/starter-vault/) | [35 free Starter Vaults](https://notemods.com/starter-vault/) |
 
-- [Get lifetime Pro ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565)
+- [Get lifetime Pro ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time)
+- [Sponsor monthly Pro ($9/mo, cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)

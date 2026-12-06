@@ -1,9 +1,9 @@
 {
 	"id": "visual-line-numbers",
 	"name": "Visual Line Numbers",
-	"version": "1.2.13",
+	"version": "1.2.14",
 	"changes": [
-		"Added command notices when toggling or cycling gutter modes, labeled the color reset button for screen readers with reset confirmation, and guarded post-measure redraws against disposed editor views."
+		"Added a direct $9/mo monthly (cancel anytime) GitHub Sponsors option alongside the $29 one-time lifetime Pro option in the settings value card, with accessible labels."
 	],
 	"tip": "In Vim mode, type 5gj to go to the row that shows 5. With Vimrc Support, nmap j gj makes 5j do the same.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Visual Line Numbers is one of over 100 small plugins that I make. Thank you for keeping it in your editor.",
