@@ -155,3 +155,21 @@ export function parseNoteFlag(value: unknown): boolean | null {
 export function gutterDigits(docLines: number): number {
 	return Math.max(3, String(atLeast(docLines, 1)).length);
 }
+
+/** Next number mode in cycle order: absolute -> relative -> hybrid -> dual -> absolute. */
+export function nextNumberMode(current: NumberMode): NumberMode {
+	const index = MODES.indexOf(current);
+	return MODES[(index + 1) % MODES.length] ?? 'relative';
+}
+
+/** Compact label for the status bar indicator. */
+export function formatStatusLabel(enabled: boolean, mode: NumberMode): string {
+	return enabled ? `Gutter ${mode}` : 'Gutter off';
+}
+
+/** Accessible label for the status bar button describing what activating it does. */
+export function formatStatusAriaLabel(enabled: boolean, mode: NumberMode): string {
+	if (!enabled) return 'Visual line numbers are off. Select to turn on the gutter.';
+	const next = nextNumberMode(mode);
+	return `Visual line numbers in ${mode} mode. Select to switch to ${next} mode.`;
+}

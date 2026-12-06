@@ -258,4 +258,34 @@ describe('command announcements and color reset accessibility', () => {
 		await vi.waitFor(() => expect(texts).toContain('Gutter number colors reset to theme defaults.'));
 		expect(plugin.settings.colorRelative).toBe('');
 	});
+
+	it('renders a clickable keyboard-accessible status bar indicator that cycles modes', async () => {
+		const app = App.createConfigured__();
+		const plugin = new VisualLineNumbersPlugin(app as never, manifest as never);
+		const statusEl = document.createElement('div');
+		vi.spyOn(plugin, 'addStatusBarItem').mockReturnValue(statusEl);
+		await plugin.onload();
+
+		expect(statusEl.getAttribute('role')).toBe('button');
+		expect(statusEl.getAttribute('tabindex')).toBe('0');
+		expect(statusEl.textContent).toBe('Gutter relative');
+		expect(statusEl.getAttribute('aria-label')).toBe('Visual line numbers in relative mode. Select to switch to hybrid mode.');
+
+		statusEl.click();
+		await vi.waitFor(() => expect(statusEl.textContent).toBe('Gutter hybrid'));
+		expect(plugin.settings.mode).toBe('hybrid');
+
+		statusEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+		await vi.waitFor(() => expect(statusEl.textContent).toBe('Gutter dual'));
+		expect(plugin.settings.mode).toBe('dual');
+
+		plugin.settings.enabled = false;
+		plugin.applySettings();
+		expect(statusEl.textContent).toBe('Gutter off');
+		statusEl.click();
+		await vi.waitFor(() => expect(statusEl.textContent).toBe('Gutter dual'));
+		expect(plugin.settings.enabled).toBe(true);
+
+		plugin.onunload();
+	});
 });

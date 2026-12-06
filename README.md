@@ -88,6 +88,8 @@ The plugin adds these commands to the command palette.
 - Cycle number mode goes from absolute to relative to hybrid to dual and back.
 - Use absolute numbers, Use relative numbers, Use hybrid numbers, and Use dual numbers set one mode directly.
 
+On desktop, a status bar button shows the active gutter mode (or off). Select it, or press Enter or Space when focused, to cycle through modes or turn the gutter back on.
+
 Turn on Vim key bindings in "Settings → Editor". With Vimrc Support, add `nmap j gj` and `nmap k gk` to your vimrc file. Then 5j moves five display rows to the row that shows the distance 5.
 
 ## Pro

@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
 	estimateRows,
+	formatStatusAriaLabel,
+	formatStatusLabel,
 	gutterDigits,
 	labelUnits,
 	motionHint,
+	nextNumberMode,
 	offscreenCursorRow,
 	parseNoteFlag,
 	rowIndexAt,
@@ -161,5 +164,15 @@ describe('helpers', () => {
 				{ text: '1', distance: 1 },
 			],
 		]);
+	});
+	it('cycles number modes and formats status bar labels', () => {
+		expect(nextNumberMode('absolute')).toBe('relative');
+		expect(nextNumberMode('relative')).toBe('hybrid');
+		expect(nextNumberMode('hybrid')).toBe('dual');
+		expect(nextNumberMode('dual')).toBe('absolute');
+		expect(formatStatusLabel(true, 'relative')).toBe('Gutter relative');
+		expect(formatStatusLabel(false, 'relative')).toBe('Gutter off');
+		expect(formatStatusAriaLabel(true, 'relative')).toBe('Visual line numbers in relative mode. Select to switch to hybrid mode.');
+		expect(formatStatusAriaLabel(false, 'relative')).toBe('Visual line numbers are off. Select to turn on the gutter.');
 	});
 });

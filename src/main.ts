@@ -4,7 +4,7 @@ import type { EditorView } from '@codemirror/view';
 import type { SponsorsManager } from './license/index';
 import { createGitHubSponsors } from './license/github-obsidian';
 import { fileOf, gutterExtension, refreshAll } from './editor';
-import { MODES, type NumberMode } from './numbering';
+import { MODES, formatStatusAriaLabel, formatStatusLabel, nextNumberMode, type NumberMode } from './numbering';
 import { SPONSORS, bindPro, isPro, onProChange, resetPro } from './pro';
 import { DEFAULT_SETTINGS, VisualLineNumbersSettingTab, effectiveSettings, normalizeSettings, type VisualLineNumbersSettings } from './settings';
 import { setupHello } from './hello/index';
@@ -25,6 +25,7 @@ export default class VisualLineNumbersPlugin extends Plugin {
 	/** GitHub Sponsors Pro state. Created in onload; null before that. */
 	pro: SponsorsManager | null = null;
 	private settingTab: VisualLineNumbersSettingTab | null = null;
+	private statusBarEl: HTMLElement | null = null;
 	/** The array that Obsidian reads. Changing it and calling workspace.updateOptions applies the change. */
 	private readonly extensions: Extension[] = [];
 	private installed = false;
@@ -72,6 +73,7 @@ export default class VisualLineNumbersPlugin extends Plugin {
 				callback: () => void this.update({ mode, enabled: true }, `Visual line numbers set to ${mode} mode.`),
 			});
 		}
+		this.initStatusBar();
 		this.applySettings();
 		this.app.workspace.onLayoutReady(() => {
 			if (this.unloaded) return;
@@ -85,13 +87,43 @@ export default class VisualLineNumbersPlugin extends Plugin {
 		resetPro();
 		this.pro = null;
 		this.settingTab = null;
+		this.statusBarEl = null;
 		this.installed = false;
 		this.extensions.length = 0;
 		this.clearColors();
 	}
 
+	private initStatusBar(): void {
+		const el = this.addStatusBarItem();
+		el.addClass('mod-clickable');
+		el.setAttr('role', 'button');
+		el.setAttr('tabindex', '0');
+		const activate = (): void => {
+			if (!this.settings.enabled) {
+				void this.update({ enabled: true }, `Visual line numbers on (${this.settings.mode} mode).`);
+				return;
+			}
+			const mode = this.nextMode();
+			void this.update({ mode }, `Visual line numbers set to ${mode} mode.`);
+		};
+		this.registerDomEvent(el, 'click', activate);
+		this.registerDomEvent(el, 'keydown', (event: KeyboardEvent) => {
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				activate();
+			}
+		});
+		this.statusBarEl = el;
+	}
+
+	private updateStatusBar(): void {
+		if (!this.statusBarEl) return;
+		this.statusBarEl.setText(formatStatusLabel(this.settings.enabled, this.settings.mode));
+		this.statusBarEl.setAttr('aria-label', formatStatusAriaLabel(this.settings.enabled, this.settings.mode));
+	}
+
 	private nextMode(): NumberMode {
-		return MODES[(MODES.indexOf(this.settings.mode) + 1) % MODES.length]!;
+		return nextNumberMode(this.settings.mode);
 	}
 
 	private async update(change: Partial<VisualLineNumbersSettings>, announcement?: string): Promise<void> {
@@ -114,6 +146,7 @@ export default class VisualLineNumbersPlugin extends Plugin {
 			refreshAll();
 		}
 		this.applyColors();
+		this.updateStatusBar();
 	}
 
 	private buildExtension(): Extension {
