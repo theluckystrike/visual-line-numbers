@@ -168,11 +168,11 @@ MIT
 
 Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Chat](https://t.me/+k2MM-BIc7SQ5OWM0) on Telegram. It has a topic for these plugins. You can also open an issue here.
 
-## Thirty-second quickstart
+## 30-second workflow quickstart
 
-1. Open Obsidian Settings, select Community plugins, and enable Visual Line Numbers.
-2. Open the Visual Line Numbers settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
+1. Turn off "Show line numbers" in Obsidian Settings under Editor, then enable Visual Line Numbers in Community plugins so only one gutter appears.
+2. Open a note with wrapped paragraphs in Live Preview or Source mode and watch each display row show its relative distance from the cursor.
+3. Run "Cycle number mode" from the command palette to switch between relative, hybrid, absolute, and dual gutters, then test a counted Vim jump like `5gj`.
 
 ## Free and Pro comparison
 
@@ -187,3 +187,7 @@ Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Ch
 - [Sponsor monthly Pro ($9/mo, cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)
+
+## Need a custom Obsidian plugin for work
+
+If your team needs tailored vault automation or a private workflow plugin, see [NoteMods custom builds](https://notemods.com/custom/) for a $199 tweak, a $999 sprint, or a $9,999 same-day dedicated build. For ready-made plugins across the full catalog, [NoteMods Pro](https://notemods.com/pro/) is $9/mo monthly or $29 lifetime.
